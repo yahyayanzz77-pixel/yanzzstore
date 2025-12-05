@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up — Yanzz Store</title>
+
+<style>
+  body{font-family:Arial;background:#e8fff3;margin:0;padding:0;}
+  header{background:#27c08d;padding:18px;color:#fff;text-align:center;font-size:22px;font-weight:bold;}
+  .container{padding:20px;}
+  .game-card{background:#fff;padding:18px;border-radius:14px;margin-bottom:14px;cursor:pointer;
+             box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;
+       background:#27c08d;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px;}
+  .btn:hover{opacity:.9;}
+  input,select{width:100%;padding:10px;border:1px solid #c8c8c8;border-radius:10px;margin-top:6px;}
+  .hidden{display:none;}
+  .qr-box{background:#fff;padding:20px;border-radius:14px;text-align:center;
+          box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+
+  .paket-container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-bottom:20px;
+  }
+
+  .paket-btn{
+    background:#eef6ff;
+    padding:14px;
+    border-radius:12px;
+    text-align:center;
+    font-weight:bold;
+    cursor:pointer;
+    border:1px solid #d0d0d0;
+    transition:0.2s;
+  }
+
+  .paket-btn.selected{
+    background:#27c08d;
+    color:#fff;
+    border-color:#27c08d;
+  }
+</style>
+</head>
+
+<body>
+
+<header>Yanzz Store — Top Up Game</header>
+
+<div class="container" id="homePage">
+  <h3>Pilih Game</h3>
+
+  <div class="game-card" onclick="chooseGame('Free Fire')"><b>Free Fire</b></div>
+  <div class="game-card" onclick="chooseGame('Mobile Legends')"><b>Mobile Legends</b></div>
+  <div class="game-card" onclick="chooseGame('PUBG Mobile')"><b>PUBG Mobile</b></div>
+  <div class="game-card" onclick="chooseGame('Roblox')"><b>Roblox</b></div>
+</div>
+
+
+<!-- Form Page -->
+<div class="container hidden" id="formPage">
+  <h3 id="titleGame"></h3>
+
+  <label id="labelUser">User ID</label>
+  <input id="userId" placeholder="Masukkan User ID">
+
+  <label id="usernameLabel" class="hidden">Username</label>
+  <input id="usernameInput" class="hidden" placeholder="Masukkan Username Roblox">
+
+  <!-- ROBLOX -->
+  <div id="robuxList" class="hidden">
+    <h3>Pilih Paket Robux:</h3>
+    <div class="paket-container">
+
+      <div class="paket-btn" onclick="selectRobux(this,'100 +10 RBX','9000')">100 +10 RBX<br>Rp9.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'155 +15 RBX','12000')">155 +15 RBX<br>Rp12.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'200 +30 RBX','14000')">200 +30 RBX<br>Rp14.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'300 +60 RBX','19000')">300 +60 RBX<br>Rp19.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'400 +78 RBX','24000')">400 +78 RBX<br>Rp24.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'500 +50 RBX','29000')">500 +50 RBX<br>Rp29.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'600 +60 RBX','34000')">600 +60 RBX<br>Rp34.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'700 +45 RBX','39000')">700 +45 RBX<br>Rp39.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'800 +50 RBX','49000')">800 +50 RBX<br>Rp49.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'900 +65 RBX','59000')">900 +65 RBX<br>Rp59.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'1000 +99 RBX','69000')">1000 +99 RBX<br>Rp69.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'1050 +100 RBX','84000')">1050 +100 RBX<br>Rp84.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'1100 +100 RBX','94000')">1100 +100 RBX<br>Rp94.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'1300 +150 RBX','99000')">1300 +150 RBX<br>Rp99.000</div>
+
+    </div>
+  </div>
+
+  <!-- FREE FIRE -->
+  <div id="ffList" class="hidden">
+    <h3>Pilih Diamond Free Fire:</h3>
+    <div class="paket-container">
+
+      <div class="paket-btn" onclick="selectRobux(this,'12 DM','2000')">12 DM<br>Rp2.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'50 DM','7000')">50 DM<br>Rp7.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'70 DM','9000')">70 DM<br>Rp9.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'100 DM','14000')">100 DM<br>Rp14.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'140 DM','18000')">140 DM<br>Rp18.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'210 DM','28000')">210 DM<br>Rp28.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'355 DM','46000')">355 DM<br>Rp46.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'500 DM','65000')">500 DM<br>Rp65.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'720 DM','88000')">720 DM<br>Rp88.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'860 DM','106000')">860 DM<br>Rp106.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'1075 DM','132000')">1075 DM<br>Rp132.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'1700 DM','185000')">1700 DM<br>Rp185.000</div>
+
+    </div>
+  </div>
+
+
+  <!-- 🔥 MOBILE LEGENDS — UPDATED LIST FULL (HARGA FLOOR) -->
+  <div id="mlList" class="hidden">
+    <h3>Pilih Diamond Mobile Legends:</h3>
+    <div class="paket-container">
+
+      <div class="paket-btn" onclick="selectRobux(this,'3 DM','1200')">3 DM<br>Rp1.200</div>
+      <div class="paket-btn" onclick="selectRobux(this,'5 DM','1600')">5 DM<br>Rp1.600</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'12 DM','3300')">12 DM (11+1)<br>Rp3.300</div>
+      <div class="paket-btn" onclick="selectRobux(this,'19 DM','5200')">19 DM (17+2)<br>Rp5.200</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'28 DM','7700')">28 DM (25+3)<br>Rp7.700</div>
+      <div class="paket-btn" onclick="selectRobux(this,'36 DM','9700')">36 DM (33+3)<br>Rp9.700</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'44 DM','11300')">44 DM (40+4)<br>Rp11.300</div>
+      <div class="paket-btn" onclick="selectRobux(this,'56 DM','14500')">56 DM (51+5)<br>Rp14.500</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'59 DM','15000')">59 DM (53+6)<br>Rp15.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'74 DM','19000')">74 DM (69+5)<br>Rp19.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'86 DM','22300')">86 DM (78+8)<br>Rp22.300</div>
+      <div class="paket-btn" onclick="selectRobux(this,'85 DM','22400')">85 DM (77+8)<br>Rp22.400</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'100 DM','25900')">100 DM<br>Rp25.900</div>
+      <div class="paket-btn" onclick="selectRobux(this,'1X Weekly Diamond Pass','27400')">1X Weekly Diamond Pass<br>Rp27.400</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'112 DM','29200')">112 DM (102+10)<br>Rp29.200</div>
+      <div class="paket-btn" onclick="selectRobux(this,'144 DM','37600')">144 DM (130+14)<br>Rp37.600</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'172 DM','43900')">172 DM (156+16)<br>Rp43.900</div>
+      <div class="paket-btn" onclick="selectRobux(this,'170 DM','44300')">170 DM (154+16)<br>Rp44.300</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'185 DM','47300')">185 DM (167+18)<br>Rp47.300</div>
+      <div class="paket-btn" onclick="selectRobux(this,'2X Weekly Diamond Pass','55200')">2X Weekly Diamond Pass<br>Rp55.200</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'222 DM','56600')">222 DM (200+22)<br>Rp56.600</div>
+      <div class="paket-btn" onclick="selectRobux(this,'229 DM','59500')">229 DM (207+22)<br>Rp59.500</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'240 DM','62200')">240 DM (217+23)<br>Rp62.200</div>
+
+    </div>
+  </div>
+
+
+
+  <!-- PUBG -->
+  <div id="pubgList" class="hidden">
+    <h3>Pilih UC PUBG Mobile:</h3>
+    <div class="paket-container">
+
+      <div class="paket-btn" onclick="selectRobux(this,'6 UC','2000')">6 UC<br>Rp2.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'36 UC','9000')">36 UC<br>Rp9.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'60 UC','14000')">60 UC<br>Rp14.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'90 UC','19000')">90 UC<br>Rp19.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'120 UC','24000')">120 UC<br>Rp24.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'150 UC','29000')">150 UC<br>Rp29.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'300 UC','59000')">300 UC<br>Rp59.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'325 UC','62000')">325 UC<br>Rp62.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'660 UC','118000')">660 UC<br>Rp118.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'720 UC','125000')">720 UC<br>Rp125.000</div>
+
+      <div class="paket-btn" onclick="selectRobux(this,'840 UC','146000')">840 UC<br>Rp146.000</div>
+      <div class="paket-btn" onclick="selectRobux(this,'1000 UC','170000')">1000 UC<br>Rp170.000</div>
+
+    </div>
+  </div>
+
+  <label>Nominal (Rp)</label>
+  <input id="nominal" placeholder="otomatis terisi jika pilih paket">
+
+  <button class="btn" onclick="toPayment()">Lanjut Pembayaran</button>
+  <button class="btn" style="background:#1ea36e" onclick="backHome()">Kembali</button>
+</div>
+
+
+<!-- QRIS Page -->
+<div class="container hidden" id="paymentPage">
+  <h3>Pembayaran QRIS</h3>
+
+  <div class="qr-box">
+    <p>Scan QRIS untuk pembayaran</p>
+    <img src="https://files.catbox.moe/sgu563.jpeg" style="width:100%;border-radius:14px;">
+  </div>
+
+  <label style="margin-top:14px;display:block;">Upload Bukti Pembayaran</label>
+  <input type="file" id="bukti" accept="image/*">
+
+  <button class="btn" onclick="sendPayment()">Kirim Bukti Pembayaran via WhatsApp</button>
+  <button class="btn" style="background:#1ea36e" onclick="backHome()">Kembali ke Awal</button>
+</div>
+
+
+<script>
+let selectedGame = "";
+let selectedRobux = "";
+const transCode = "YS" + Math.floor(Math.random()*90000 + 10000);
+
+function chooseGame(game){
+  selectedGame = game;
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("formPage").classList.remove("hidden");
+  document.getElementById("titleGame").innerHTML = "Top Up " + game;
+
+  document.getElementById("robuxList").classList.add("hidden");
+  document.getElementById("ffList").classList.add("hidden");
+  document.getElementById("mlList").classList.add("hidden");
+  document.getElementById("pubgList").classList.add("hidden");
+
+  if(game === "Roblox"){
+    document.getElementById("userId").classList.add("hidden");
+    document.getElementById("labelUser").classList.add("hidden");
+
+    document.getElementById("usernameLabel").classList.remove("hidden");
+    document.getElementById("usernameInput").classList.remove("hidden");
+
+    document.getElementById("robuxList").classList.remove("hidden");
+  }
+
+  if(game === "Free Fire"){
+    document.getElementById("ffList").classList.remove("hidden");
+  }
+
+  if(game === "Mobile Legends"){
+    document.getElementById("mlList").classList.remove("hidden");
+  }
+
+  if(game === "PUBG Mobile"){
+    document.getElementById("pubgList").classList.remove("hidden");
+  }
+}
+
+function selectRobux(el, paket, harga){
+  selectedRobux = paket;
+  document.getElementById("nominal").value = harga;
+
+  document.querySelectorAll(".paket-btn").forEach(btn=>{
+    btn.classList.remove("selected");
+  });
+
+  el.classList.add("selected");
+}
+
+function backHome(){
+  location.reload();
+}
+
+function toPayment(){
+
+  if(selectedGame === "Roblox"){
+    if(document.getElementById("usernameInput").value.trim() === ""){
+      alert("Silakan isi Username Roblox terlebih dahulu.");
+      return;
+    }
+
+    if(selectedRobux === ""){
+      alert("Silakan pilih paket Robux terlebih dahulu.");
+      return;
+    }
+
+  } else {
+    if(document.getElementById("userId").value.trim() === ""){
+      alert("Silakan isi User ID terlebih dahulu.");
+      return;
+    }
+  }
+
+  document.getElementById("formPage").classList.add("hidden");
+  document.getElementById("paymentPage").classList.remove("hidden");
+}
+
+function sendPayment(){
+  const phone = "6285824800566";
+
+  const message =
+    `Halo Admin, saya ingin konfirmasi pembayaran.%0A` +
+    `Game: ${selectedGame}%0A` +
+    (selectedGame === "Roblox"
+      ? `Username: ${document.getElementById("usernameInput").value}%0A`
+      : `User ID: ${document.getElementById("userId").value}%0A`) +
+    `Paket: ${selectedRobux}%0A` +
+    `Nominal: Rp${document.getElementById("nominal").value}%0A` +
+    `Kode Transaksi: ${transCode}%0A%0A`;
+
+  window.location.href = `https://wa.me/${phone}?text=${message}`;
+}
+</script>
+
+</body>
+</html>
